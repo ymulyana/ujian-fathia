@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Fathia Almaira Mulyana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1fb; --bg2:#e3f6f3; --card:#ffffff; --card2:#f6f7ff; --ink:#1b2140; --muted:#5b6285;
+    --line:#dde1f2; --primary:#4f46e5; --primary-dark:#4338ca; --primary-soft:#eceaff;
+    --teal:#0d9488; --teal-soft:#d9f5f0; --amber:#d97706; --amber-soft:#fef3c7;
+    --green:#15803d; --green-soft:#dcfce7; --red:#dc2626; --red-soft:#fee2e2;
+    --shadow:0 10px 30px rgba(27,33,64,.10); --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1120; --bg2:#0b1f1d; --card:#171c33; --card2:#1e2442; --ink:#eef0ff; --muted:#a6abd0;
+      --line:#2b3257; --primary:#818cf8; --primary-dark:#a5b4fc; --primary-soft:#262c52;
+      --teal:#2dd4bf; --teal-soft:#123b38; --amber:#fbbf24; --amber-soft:#3d2f0a;
+      --green:#4ade80; --green-soft:#123524; --red:#f87171; --red-soft:#3d1616;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink); background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    min-height:100vh; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-tap-highlight-color:transparent;
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  .wrap{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+  h1,h2,h3{font-family:"Baloo 2","Plus Jakarta Sans",sans-serif;line-height:1.15;margin:0}
+  p{margin:0}
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(135deg,#4f46e5 0%,#6d28d9 55%,#0d9488 130%);
+    color:#fff;border-radius:26px;padding:26px 22px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .hero::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;
+    border:26px solid rgba(255,255,255,.14)}
+  .hero::before{content:"";position:absolute;right:56px;bottom:-70px;width:130px;height:130px;border-radius:50%;
+    border:20px solid rgba(255,255,255,.10)}
+  .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;
+    letter-spacing:.4px;text-transform:uppercase;position:relative;z-index:1}
+  .hero .badge .dot{width:8px;height:8px;border-radius:50%;background:#5eead4}
+  .hero h1{font-size:clamp(30px,7.5vw,44px);font-weight:800;margin:14px 0 6px;position:relative;z-index:1}
+  .hero .sub{font-size:16px;font-weight:600;opacity:.95;position:relative;z-index:1}
+  .hero .sub2{font-size:13.5px;opacity:.85;margin-top:4px;position:relative;z-index:1}
+  .hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+  .hstat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;
+    padding:10px 14px;min-width:96px;flex:1}
+  .hstat b{display:block;font-size:19px;font-family:"Baloo 2",sans-serif}
+  .hstat span{font-size:12px;opacity:.9;font-weight:600}
+  /* ---------- Steps ---------- */
+  .steps{display:flex;gap:6px;margin:18px 2px 4px}
+  .step{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);padding-top:8px;position:relative}
+  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-radius:99px;background:var(--line)}
+  .step.on{color:var(--primary)}
+  .step.on::before{background:var(--primary)}
+  .step.done{color:var(--teal)}
+  .step.done::before{background:var(--teal)}
+  /* ---------- Cards ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;margin-top:16px}
+  .card h2{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .card h2 .num{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:var(--primary-soft);
+    color:var(--primary);display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
+  .hint{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:8px}
+  label.flabel{display:block;font-weight:700;font-size:14px;margin:16px 0 8px}
+  input[type="text"]{width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:14px;
+    font:inherit;font-size:16px;background:var(--card2);color:var(--ink)}
+  input[type="text"]:focus{outline:none;border-color:var(--primary)}
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;cursor:pointer;
+    font:inherit;font-weight:800;font-size:15.5px;border-radius:14px;padding:13px 20px;min-height:50px;
+    transition:transform .08s ease,opacity .15s ease;text-decoration:none}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-primary{background:var(--primary);color:#fff;width:100%}
+  .btn-primary:not(:disabled):hover{background:var(--primary-dark)}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-ghost{background:var(--card2);color:var(--ink);border:2px solid var(--line)}
+  .btn-amber{background:var(--amber-soft);color:var(--amber);border:2px solid var(--amber)}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn-row .btn{flex:1;min-width:150px}
+  .btn svg{width:20px;height:20px;flex:0 0 20px}
+  /* ---------- Camera ---------- */
+  .cambox{margin-top:14px;border-radius:18px;overflow:hidden;background:#0b0e1d;position:relative;aspect-ratio:4/3}
+  .cambox video{width:100%;height:100%;object-fit:cover;display:block}
+  .cam-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;color:#c7ccf5;text-align:center;padding:20px;font-size:14px;font-weight:600;line-height:1.5}
+  .cam-placeholder svg{width:52px;height:52px;opacity:.75}
+  .cam-live-tag{position:absolute;top:10px;left:10px;background:rgba(220,38,38,.92);color:#fff;font-size:11.5px;
+    font-weight:800;letter-spacing:.6px;padding:5px 11px;border-radius:999px;display:none;align-items:center;gap:6px}
+  .cam-live-tag .dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  @media (prefers-reduced-motion: reduce){.cam-live-tag .dot{animation:none}}
+  .alert{border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.55;font-weight:600;margin-top:14px;display:none}
+  .alert.show{display:block}
+  .alert.err{background:var(--red-soft);color:var(--red)}
+  .alert.warn{background:var(--amber-soft);color:var(--amber)}
+  .alert.ok{background:var(--green-soft);color:var(--green)}
+  .alert.info{background:var(--primary-soft);color:var(--primary)}
+  .face-ok{display:none;margin-top:14px;background:var(--teal-soft);border:2px solid var(--teal);border-radius:16px;
+    padding:14px;gap:14px;align-items:center}
+  .face-ok.show{display:flex}
+  .face-ok img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:0 0 64px;border:2px solid var(--teal)}
+  .face-ok b{font-size:15.5px;display:block}
+  .face-ok span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:2px}
+  .face-ok button{margin-left:auto;background:none;border:none;color:var(--primary);font:inherit;font-weight:800;
+    cursor:pointer;padding:10px;min-height:44px}
+  .privacy{display:flex;gap:10px;margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .privacy svg{width:18px;height:18px;flex:0 0 18px;margin-top:1px;color:var(--teal)}
+  /* ---------- Exam top bar ---------- */
+  .exam-top{position:sticky;top:8px;z-index:30;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;box-shadow:var(--shadow);padding:10px 12px;display:flex;align-items:center;gap:10px;margin-top:16px}
+  .mini-cam{width:64px;height:48px;border-radius:10px;overflow:hidden;background:#0b0e1d;flex:0 0 64px;position:relative}
+  .mini-cam video{width:100%;height:100%;object-fit:cover;display:block}
+  .mini-cam .off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fbbf24;
+    font-size:9.5px;font-weight:800;text-align:center;padding:3px;line-height:1.3;background:#2a2103}
+  .timer{font-family:"Baloo 2",sans-serif;font-size:21px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .timer svg{width:20px;height:20px;color:var(--primary)}
+  .timer.low{color:var(--red)}
+  .timer.low svg{color:var(--red)}
+  .exam-top .who{margin-left:auto;text-align:right;min-width:0}
+  .exam-top .who b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+  .exam-top .who span{font-size:11.5px;color:var(--muted);font-weight:600}
+  .progress{height:8px;background:var(--line);border-radius:99px;margin-top:12px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--teal);border-radius:99px;width:0%;transition:width .3s ease}
+  /* ---------- Question ---------- */
+  .qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .qhead .qno{background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:13px;
+    padding:6px 12px;border-radius:999px}
+  .mark-btn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:var(--card2);
+    border:2px solid var(--line);color:var(--muted);font:inherit;font-weight:700;font-size:13px;
+    border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+  .mark-btn svg{width:16px;height:16px}
+  .mark-btn.marked{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+  .qtext{font-size:19px;font-weight:700;line-height:1.5;margin-top:16px}
+  .qnote{font-size:14px;color:var(--muted);line-height:1.55;margin-top:8px;font-weight:600}
+  .listen-btn{margin-top:14px;display:inline-flex;align-items:center;gap:9px;background:var(--teal-soft);
+    color:var(--teal);border:2px solid var(--teal);font:inherit;font-weight:800;font-size:14.5px;
+    border-radius:12px;padding:11px 18px;cursor:pointer;min-height:48px}
+  .listen-btn svg{width:20px;height:20px}
+  .listen-btn.speaking{opacity:.65}
+  .opts{margin-top:18px;display:grid;gap:11px}
+  .opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--card2);
+    border:2px solid var(--line);border-radius:15px;padding:14px 15px;font:inherit;font-size:16px;font-weight:600;
+    color:var(--ink);cursor:pointer;min-height:56px}
+  .opt .letter{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--card);
+    border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+  .opt.sel{border-color:var(--primary);background:var(--primary-soft)}
+  .opt.sel .letter{background:var(--primary);border-color:var(--primary);color:#fff}
+  .nav-row{display:flex;gap:10px;margin-top:18px}
+  .nav-row .btn{flex:1}
+  /* ---------- Number grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:14px}
+  .gnav{position:relative;border:2px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;
+    font-weight:800;font-size:15px;border-radius:12px;min-height:48px;cursor:pointer}
+  .gnav.answered{background:var(--teal);border-color:var(--teal);color:#fff}
+  .gnav.current{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+  .gnav .flag{position:absolute;top:-6px;right:-4px;width:16px;height:16px;color:var(--amber);display:none}
+  .gnav.marked .flag{display:block}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted);font-weight:600}
+  .legend i{width:13px;height:13px;border-radius:4px;display:inline-block;vertical-align:-2px;margin-right:5px}
+  /* ---------- Review & result ---------- */
+  .rev-item{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;align-items:flex-start}
+  .rev-item:last-child{border-bottom:none}
+  .rev-item .rn{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:var(--primary-soft);color:var(--primary);
+    font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+  .rev-item .ra{color:var(--muted);font-weight:600}
+  .rev-item .ra b{color:var(--ink)}
+  .rev-item .go{margin-left:auto;background:none;border:none;color:var(--primary);font:inherit;font-weight:800;
+    cursor:pointer;padding:8px;min-height:44px;flex:0 0 auto}
+  .pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.3px}
+  .pill.mark{background:var(--amber-soft);color:var(--amber)}
+  .pill.none{background:var(--red-soft);color:var(--red)}
+  .score-big{font-family:"Baloo 2",sans-serif;font-size:74px;font-weight:800;line-height:1;text-align:center}
+  .result-hero{text-align:center;padding:8px 0 2px}
+  .result-hero .verdict{font-family:"Baloo 2",sans-serif;font-size:26px;font-weight:800;margin-top:8px}
+  .result-hero .vsub{color:var(--muted);font-weight:600;font-size:14px;margin-top:5px;line-height:1.55}
+  .stat-row{display:flex;gap:10px;margin-top:18px}
+  .stat{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .stat b{display:block;font-family:"Baloo 2",sans-serif;font-size:22px}
+  .stat span{font-size:11.5px;color:var(--muted);font-weight:700}
+  .det-item{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}
+  .det-item:last-child{border-bottom:none}
+  .det-item .dq{font-weight:700}
+  .det-item .da{margin-top:4px;font-weight:600}
+  .ok-t{color:var(--green)} .bad-t{color:var(--red)}
+  .note-box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    font-size:13px;color:var(--muted);line-height:1.65;margin-top:16px}
+  .note-box b{color:var(--ink)}
+  .hidden{display:none !important}
+  footer{margin-top:22px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6;padding:0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <span class="badge"><span class="dot"></span> Ujian Online &middot; Bahasa Inggris</span>
+    <h1>Fathia Almaira Mulyana</h1>
+    <p class="sub">Olimpiade English &mdash; Level B</p>
+    <p class="sub2">Untuk Kelas 3&ndash;4 &middot; Pilihan Ganda</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>20</b><span>Soal</span></div>
+      <div class="hstat"><b>20 Menit</b><span>Waktu</span></div>
+      <div class="hstat"><b>75</b><span>Nilai Lulus</span></div>
+      <div class="hstat"><b>5</b><span>Poin / Soal Benar</span></div>
+    </div>
+  </header>
+
+  <div class="steps" aria-hidden="true">
+    <div class="step on" id="step1">1 &middot; Nama</div>
+    <div class="step" id="step2">2 &middot; Wajah &amp; Kamera</div>
+    <div class="step" id="step3">3 &middot; Ujian</div>
+    <div class="step" id="step4">4 &middot; Hasil</div>
+  </div>
+
+  <!-- ================= SETUP ================= -->
+  <div id="setupArea">
+    <section class="card">
+      <h2><span class="num">1</span> Nama Peserta</h2>
+      <p class="hint">Tulis nama lengkapmu dengan benar. Nama ini akan tampil di hasil ujian.</p>
+      <label class="flabel" for="nameInput">Nama lengkap</label>
+      <input type="text" id="nameInput" placeholder="Contoh: Fathia Almaira Mulyana" autocomplete="name" />
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span> Konfirmasi Wajah &amp; Kamera</h2>
+      <p class="hint">Ujian hanya bisa dimulai setelah wajah terkonfirmasi. Cara utama: nyalakan kamera,
+        posisikan wajahmu di tengah layar, lalu ambil foto konfirmasi. Kamera akan <b>tetap menyala</b>
+        sebagai pratinjau kecil selama kamu mengerjakan soal.</p>
+
+      <div class="cambox">
+        <div class="cam-placeholder" id="camPlaceholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Kamera belum dibuka.<br>Ketuk tombol <b>Buka Kamera</b> di bawah untuk memulai.</span>
+        </div>
+        <video id="camVideo" autoplay playsinline muted class="hidden"></video>
+        <span class="cam-live-tag" id="camLiveTag"><span class="dot"></span> KAMERA AKTIF</span>
+      </div>
+
+      <div class="alert err" id="camError"></div>
+      <div class="alert warn" id="camWarn"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="openCamBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Buka Kamera
+        </button>
+        <button class="btn btn-teal" id="captureBtn" type="button" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          Ambil Foto Konfirmasi
+        </button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="uploadBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+          Unggah Foto (Jalur Cadangan)
+        </button>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" capture="user" class="hidden" />
+      <canvas id="snapCanvas" class="hidden"></canvas>
+
+      <div class="face-ok" id="faceOk">
+        <img id="faceThumb" alt="Foto konfirmasi wajah peserta" />
+        <div>
+          <b>Wajah terkonfirmasi &#10003;</b>
+          <span id="faceOkText">Foto hanya tampil di perangkat ini, tidak disimpan dan tidak dikirim.</span>
+        </div>
+        <button type="button" id="redoFaceBtn">Ulangi</button>
+      </div>
+
+      <div class="privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <p><b>Izin &amp; privasi:</b> browser akan meminta izin kamera &mdash; pilih &ldquo;Izinkan / Allow&rdquo;.
+          Foto konfirmasi hanya untuk memastikan peserta siap di depan kamera, <b>bukan verifikasi identitas otomatis</b>.
+          Foto <b>tidak disimpan dan tidak dikirim</b> ke mana pun. Jika kamera terblokir, jalur unggah foto tetap bisa dipakai,
+          tetapi tercatat sebagai <b>kamera online tidak aktif</b>.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span> Siap Mulai?</h2>
+      <p class="hint">Waktu <b>20 menit</b> berjalan sejak tombol di bawah ditekan. Setiap soal benar bernilai <b>5 poin</b>.
+        Nilai lulus minimal <b>75</b> &mdash; artinya minimal 15 dari 20 soal harus benar. Di bawah 75, ujian <b>wajib diulangi</b>.
+        Kamu bisa menandai soal yang ragu-ragu dan memeriksa semua jawaban dulu sebelum mengumpulkan.</p>
+      <div class="alert err" id="startError"></div>
+      <div style="margin-top:14px">
+        <button class="btn btn-primary" id="startBtn" type="button">Mulai Ujian Sekarang</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= EXAM ================= -->
+  <div id="examArea" class="hidden">
+    <div class="exam-top">
+      <div class="mini-cam">
+        <video id="miniVideo" autoplay playsinline muted class="hidden"></video>
+        <div class="off" id="miniOff">KAMERA<br>TIDAK AKTIF</div>
+      </div>
+      <div class="timer" id="timerBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span id="timerText">20:00</span>
+      </div>
+      <div class="who">
+        <b id="whoName">&mdash;</b>
+        <span id="whoProgress">Soal 1 dari 20</span>
+      </div>
+    </div>
+    <div class="alert warn" id="examCamWarn"></div>
+    <div class="progress"><i id="progressBar"></i></div>
+
+    <section class="card" id="questionCard">
+      <div class="qhead">
+        <span class="qno" id="qNo">Soal 1 / 20</span>
+        <button class="mark-btn" id="markBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span id="markLabel">Tandai Soal</span>
+        </button>
+      </div>
+      <p class="qtext" id="qText"></p>
+      <p class="qnote hidden" id="qNote"></p>
+      <button class="listen-btn" id="listenBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg>
+        Dengarkan Soal
+      </button>
+      <div class="opts" id="optsBox"></div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" id="prevBtn" type="button">&larr; Sebelumnya</button>
+        <button class="btn btn-primary" id="nextBtn" type="button" style="width:auto">Berikutnya &rarr;</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:18px">Peta Soal</h2>
+      <p class="hint">Ketuk nomor untuk pindah soal. Hijau = sudah dijawab. Tanda bendera = kamu tandai untuk dicek lagi.</p>
+      <div class="grid" id="gridBox"></div>
+      <div class="legend">
+        <span><i style="background:var(--teal)"></i>Sudah dijawab</span>
+        <span><i style="background:var(--card2);border:2px solid var(--line)"></i>Belum dijawab</span>
+        <span><i style="background:var(--amber)"></i>Ditandai</span>
+      </div>
+      <div style="margin-top:18px">
+        <button class="btn btn-teal" id="reviewBtn" type="button" style="width:100%">Periksa Jawaban &amp; Selesai</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= REVIEW ================= -->
+  <div id="reviewArea" class="hidden">
+    <section class="card">
+      <h2>Periksa Jawabanmu</h2>
+      <p class="hint" id="reviewSummary"></p>
+      <div id="reviewList" style="margin-top:8px"></div>
+      <div class="alert warn" id="reviewWarn"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="backToExamBtn" type="button">Kembali ke Soal</button>
+        <button class="btn btn-primary" id="submitBtn" type="button" style="width:auto">Kumpulkan Sekarang</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= RESULT ================= -->
+  <div id="resultArea" class="hidden">
+    <section class="card">
+      <div class="result-hero">
+        <p class="hint" style="margin-top:0">Nilai Akhir &mdash; <b id="resultName"></b></p>
+        <div class="score-big" id="scoreBig">0</div>
+        <p class="verdict" id="verdictText"></p>
+        <p class="vsub" id="verdictSub"></p>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b id="statCorrect">0</b><span>Jawaban Benar</span></div>
+        <div class="stat"><b id="statWrong">0</b><span>Jawaban Salah</span></div>
+        <div class="stat"><b id="statMode">Kamera</b><span>Cara Konfirmasi</span></div>
+      </div>
+      <div class="alert warn show hidden" id="resultCamNote"></div>
+      <div id="retakeBox" style="margin-top:16px" class="hidden">
+        <button class="btn btn-primary" id="retakeBtn" type="button">Ulangi Ujian</button>
+      </div>
+      <div class="note-box">
+        <b>Tentang hasil ini:</b> nilai dihitung dan ditampilkan <b>langsung di perangkat ini</b> (lokal).
+        Hasil <b>tidak terkirim ke server</b> dan <b>notifikasi Telegram belum aktif</b>, jadi sampaikan hasilmu
+        ke guru/pengawas secara langsung atau tunjukkan layar ini. Konfirmasi wajah di halaman ini
+        <b>bukan verifikasi identitas otomatis</b>.
+      </div>
+    </section>
+    <section class="card">
+      <h2 style="font-size:19px">Rincian Jawaban</h2>
+      <div id="detailList"></div>
+    </section>
+  </div>
+
+  <footer>Ujian Online Olimpiade English Level B &middot; Kelas 3&ndash;4<br>
+  Kerjakan dengan jujur dan semangat. Good luck!</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ================= DATA: 20 soal Level B Kelas 3-4 + kunci ================= */
+var QUESTIONS = [
+ {q:"The teacher writes on the _______.", opts:["eraser","whiteboard","ruler","glue"], ans:1},
+ {q:"My mother works in a hospital. She is a _______.", opts:["farmer","teacher","nurse","pilot"], ans:2},
+ {q:"Rina likes _______ in the pool on Saturday.", opts:["swim","swims","swimming","swiming"], ans:2},
+ {q:"She _______ her teeth every morning.", opts:["brush","brushes","brushing","brushed"], ans:1},
+ {q:"_______ is your bag? \u2014 It is on the chair.", opts:["What","Where","When","Who"], ans:1},
+ {q:"I have a cat. _______ name is Mimi.", opts:["His","Her","Its","Their"], ans:2},
+ {q:"The ball is _______ the box.", opts:["on","in","under","behind"], ans:2},
+ {q:"I go to school _______ Monday.", opts:["in","at","on","to"], ans:2},
+ {q:"Would you like to play chess?", opts:["I am 9 years old.","Yes, I\u2019d love to.","It is a book.","I live in Subang."], ans:1},
+ {q:"Can you help me?", opts:["Sure, what can I do?","My name is Budi.","I like apples.","It is Sunday."], ans:0},
+ {q:"Dina _______ to school at 6.30.", opts:["go","goes","going","gone"], ans:1},
+ {q:"They _______ their homework in the evening.", opts:["does","do","does not","is"], ans:1},
+ {q:"The party is _______ Saturday at 3 p.m.", opts:["in","at","on","under"], ans:2},
+ {q:"What is your hobby?", opts:["I am fine.","My hobby is reading.","It is a pencil.","I am 10 years old."], ans:1},
+ {q:"The cat is _______ the table.", opts:["on","under","in front of","next to"], ans:1},
+ {q:"My father is a _______. He flies an airplane.", opts:["driver","pilot","cook","singer"], ans:1},
+ {q:"She does not _______ spicy food.", opts:["likes","like","liking","liked"], ans:1},
+ {q:"Read the note: \u201CDear Lina, please bring your crayons to school tomorrow. We will draw a picture together. \u2014 Ms. Sari\u201D  What should Lina bring?", opts:["a bag","crayons","lunch","a doll"], ans:1},
+ {q:"_______ do you live? \u2014 I live in Subang.", opts:["What","Where","When","How many"], ans:1},
+ {q:"Tom _______ a bike. _______ bike is red.", opts:["have / His","has / His","has / Her","have / Her"], ans:1}
+];
+var LETTERS = ["A","B","C","D"];
+var TOTAL = QUESTIONS.length, POINTS = 5, PASS = 75, DURATION = 20*60;
+
+/* ================= STATE ================= */
+var stream = null;
+var faceConfirmed = false;
+var faceMethod = null; /* 'kamera' | 'unggah' */
+var answers = new Array(TOTAL).fill(null);
+var marked = new Array(TOTAL).fill(false);
+var current = 0;
+var timeLeft = DURATION;
+var timerId = null;
+var examRunning = false;
+var submitted = false;
+
+/* ================= HELPERS ================= */
+function $(id){ return document.getElementById(id); }
+function showAlert(el, msg){ el.textContent = msg; el.classList.add("show"); }
+function hideAlert(el){ el.textContent = ""; el.classList.remove("show"); }
+function setStep(n){
+  for(var i=1;i<=4;i++){
+    var s = $("step"+i);
+    s.classList.remove("on","done");
+    if(i<n) s.classList.add("done");
+    else if(i===n) s.classList.add("on");
+  }
+}
+
+/* ================= CAMERA ================= */
+var camVideo = $("camVideo"), miniVideo = $("miniVideo");
+
+function attachMini(){
+  if(stream){
+    try{ miniVideo.srcObject = stream; miniVideo.classList.remove("hidden"); $("miniOff").classList.add("hidden"); }catch(e){}
+  }
+}
+function watchStream(){
+  if(!stream) return;
+  stream.getVideoTracks().forEach(function(t){
+    t.addEventListener("ended", function(){
+      if(examRunning && faceMethod==="kamera"){
+        showAlert($("examCamWarn"), "Kamera berhenti menyala saat ujian berlangsung. Nyalakan kembali kamera bila bisa \u2014 kejadian ini tercatat sebagai kamera online tidak aktif.");
+      }
+    });
+  });
+}
+
+$("openCamBtn").addEventListener("click", function(){
+  hideAlert($("camError")); hideAlert($("camWarn"));
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    showAlert($("camError"), "Browser ini tidak mendukung kamera langsung. Silakan pakai jalur cadangan: Unggah Foto di bawah.");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user" }, audio:false })
+    .then(function(s){
+      stream = s;
+      camVideo.srcObject = s;
+      camVideo.classList.remove("hidden");
+      $("camPlaceholder").classList.add("hidden");
+      $("camLiveTag").style.display = "inline-flex";
+      $("captureBtn").disabled = false;
+      attachMini(); watchStream();
+    })
+    .catch(function(err){
+      var msg = "Kamera tidak bisa dibuka. Izin kamera ditolak atau terblokir. Izinkan akses kamera lewat pengaturan browser (ikon gembok/kamera di bilah alamat), lalu coba lagi \u2014 atau pakai jalur cadangan Unggah Foto di bawah.";
+      if(err && err.name === "NotFoundError") msg = "Kamera tidak ditemukan di perangkat ini. Silakan pakai jalur cadangan: Unggah Foto di bawah.";
+      showAlert($("camError"), msg);
+    });
+});
+
+$("captureBtn").addEventListener("click", function(){
+  if(!stream || !camVideo.videoWidth){ return; }
+  var c = $("snapCanvas");
+  c.width = camVideo.videoWidth; c.height = camVideo.videoHeight;
+  c.getContext("2d").drawImage(camVideo, 0, 0, c.width, c.height);
+  confirmFace(c.toDataURL("image/jpeg", 0.85), "kamera");
+});
+
+$("uploadBtn").addEventListener("click", function(){ $("fileInput").click(); });
+$("fileInput").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){ confirmFace(r.result, "unggah"); };
+  r.readAsDataURL(f);
+  this.value = "";
+});
+
+function confirmFace(dataUrl, method){
+  faceConfirmed = true; faceMethod = method;
+  $("faceThumb").src = dataUrl;
+  $("faceOk").classList.add("show");
+  hideAlert($("camError"));
+  if(method === "unggah"){
+    $("faceOkText").textContent = "Dikonfirmasi lewat unggah foto (jalur cadangan). Foto hanya tampil di perangkat ini, tidak disimpan dan tidak dikirim.";
+    showAlert($("camWarn"), "Jalur cadangan aktif: kamera online tidak menyala. Cara konfirmasi ini tercatat dan akan ditampilkan di hasil ujian.");
+  } else {
+    $("faceOkText").textContent = "Dikonfirmasi lewat kamera langsung. Kamera tetap menyala sebagai pratinjau selama ujian. Foto tidak disimpan dan tidak dikirim.";
+    hideAlert($("camWarn"));
+  }
+  setStep(2);
+}
+
+$("redoFaceBtn").addEventListener("click", function(){
+  faceConfirmed = false; faceMethod = null;
+  $("faceOk").classList.remove("show");
+  $("faceThumb").removeAttribute("src");
+  hideAlert($("camWarn"));
+  setStep(1);
+});
+
+/* ================= START ================= */
+$("startBtn").addEventListener("click", function(){
+  hideAlert($("startError"));
+  var name = $("nameInput").value.trim();
+  if(!name){
+    showAlert($("startError"), "Isi nama lengkap dulu ya, baru ujian bisa dimulai.");
+    $("nameInput").focus();
+    return;
+  }
+  if(!faceConfirmed){
+    showAlert($("startError"), "Konfirmasi wajah dulu ya: buka kamera lalu ambil foto konfirmasi, atau pakai jalur cadangan Unggah Foto bila kamera terblokir.");
+    window.scrollTo({ top: document.body.scrollHeight * 0.35, behavior:"smooth" });
+    return;
+  }
+  startExam(name);
+});
+
+function startExam(name){
+  examRunning = true; submitted = false;
+  answers = new Array(TOTAL).fill(null);
+  marked = new Array(TOTAL).fill(false);
+  current = 0; timeLeft = DURATION;
+  $("whoName").textContent = name;
+  $("setupArea").classList.add("hidden");
+  $("reviewArea").classList.add("hidden");
+  $("resultArea").classList.add("hidden");
+  $("examArea").classList.remove("hidden");
+  hideAlert($("examCamWarn"));
+  if(faceMethod === "unggah"){
+    showAlert($("examCamWarn"), "Catatan: ujian ini berjalan TANPA kamera online (konfirmasi lewat unggah foto). Catatan ini ikut tampil di hasil.");
+    miniVideo.classList.add("hidden"); $("miniOff").classList.remove("hidden");
+  } else {
+    attachMini();
+  }
+  setStep(3);
+  buildGrid(); renderQuestion(); startTimer();
+  window.scrollTo({ top: 0, behavior:"smooth" });
+}
+
+/* ================= TIMER ================= */
+function fmt(s){ var m = Math.floor(s/60), d = s%60; return (m<10?"0":"")+m+":"+(d<10?"0":"")+d; }
+function startTimer(){
+  stopTimer();
+  $("timerText").textContent = fmt(timeLeft);
+  $("timerBox").classList.remove("low");
+  timerId = setInterval(function(){
+    timeLeft--;
+    if(timeLeft <= 0){
+      timeLeft = 0; $("timerText").textContent = fmt(0);
+      stopTimer(); finishExam(true);
+      return;
+    }
+    $("timerText").textContent = fmt(timeLeft);
+    if(timeLeft <= 120) $("timerBox").classList.add("low");
+  }, 1000);
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+
+/* ================= QUESTIONS ================= */
+function buildGrid(){
+  var box = $("gridBox"); box.innerHTML = "";
+  for(var i=0;i<TOTAL;i++){
+    (function(idx){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "gnav"; b.id = "gnav"+idx;
+      b.innerHTML = (idx+1) + '<svg class="flag" viewBox="0 0 24 24" fill="currentColor"><path d="M5 21V4h11l-2.5 4L16 12H7v9H5z"/></svg>';
+      b.setAttribute("aria-label", "Ke soal nomor " + (idx+1));
+      b.addEventListener("click", function(){ current = idx; renderQuestion(); $("questionCard").scrollIntoView({behavior:"smooth", block:"start"}); });
+      box.appendChild(b);
+    })(i);
+  }
+  refreshGrid();
+}
+function refreshGrid(){
+  var done = 0;
+  for(var i=0;i<TOTAL;i++){
+    var g = $("gnav"+i); if(!g) continue;
+    g.classList.toggle("answered", answers[i] !== null);
+    g.classList.toggle("marked", !!marked[i]);
+    g.classList.toggle("current", i === current);
+    if(answers[i] !== null) done++;
+  }
+  $("progressBar").style.width = Math.round(done/TOTAL*100) + "%";
+  $("whoProgress").textContent = "Terjawab " + done + " dari " + TOTAL;
+}
+
+function renderQuestion(){
+  var item = QUESTIONS[current];
+  $("qNo").textContent = "Soal " + (current+1) + " / " + TOTAL;
+  $("qText").textContent = item.q;
+  var mb = $("markBtn");
+  mb.classList.toggle("marked", !!marked[current]);
+  $("markLabel").textContent = marked[current] ? "Sudah Ditandai" : "Tandai Soal";
+  var box = $("optsBox"); box.innerHTML = "";
+  item.opts.forEach(function(opt, idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt" + (answers[current] === idx ? " sel" : "");
+    b.innerHTML = '<span class="letter">' + LETTERS[idx] + '</span><span></span>';
+    b.querySelector("span:last-child").textContent = opt;
+    b.setAttribute("aria-pressed", answers[current] === idx ? "true" : "false");
+    b.addEventListener("click", function(){
+      answers[current] = idx;
+      renderQuestion();
+    });
+    box.appendChild(b);
+  });
+  $("prevBtn").disabled = current === 0;
+  $("nextBtn").innerHTML = current === TOTAL-1 ? "Soal Terakhir &#10003;" : "Berikutnya &rarr;";
+  refreshGrid();
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  $("listenBtn").classList.remove("speaking");
+}
+
+$("prevBtn").addEventListener("click", function(){ if(current>0){ current--; renderQuestion(); } });
+$("nextBtn").addEventListener("click", function(){
+  if(current < TOTAL-1){ current++; renderQuestion(); }
+  else { openReview(); }
+});
+$("markBtn").addEventListener("click", function(){
+  marked[current] = !marked[current];
+  renderQuestion();
+});
+
+/* ================= LISTEN (TTS English) ================= */
+$("listenBtn").addEventListener("click", function(){
+  if(!("speechSynthesis" in window)){
+    showAlert($("examCamWarn"), "Maaf, suara soal tidak didukung di browser ini. Kamu tetap bisa membaca soalnya.");
+    return;
+  }
+  var item = QUESTIONS[current];
+  window.speechSynthesis.cancel();
+  var text = "Question " + (current+1) + ". " + item.q.replace(/_______/g, "blank") + " ";
+  item.opts.forEach(function(o, i){ text += LETTERS[i] + ". " + o + ". "; });
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.92;
+  var voices = window.speechSynthesis.getVoices();
+  for(var i=0;i<voices.length;i++){
+    if(/^en[-_]/i.test(voices[i].lang)){ u.voice = voices[i]; u.lang = voices[i].lang; break; }
+  }
+  var btn = $("listenBtn");
+  btn.classList.add("speaking");
+  u.onend = function(){ btn.classList.remove("speaking"); };
+  u.onerror = function(){ btn.classList.remove("speaking"); };
+  window.speechSynthesis.speak(u);
+});
+if("speechSynthesis" in window){ window.speechSynthesis.getVoices(); }
+
+/* ================= REVIEW ================= */
+function openReview(){
+  stopTimerResumeLater();
+  $("examArea").classList.add("hidden");
+  $("reviewArea").classList.remove("hidden");
+  var done = answers.filter(function(a){ return a !== null; }).length;
+  var mk = marked.filter(Boolean).length;
+  $("reviewSummary").innerHTML = "Sudah dijawab: <b>" + done + " dari " + TOTAL + " soal</b>" +
+    (mk ? " &middot; Ditandai untuk dicek lagi: <b>" + mk + " soal</b>." : ".") +
+    "<br>Waktu tersisa: <b>" + fmt(timeLeft) + "</b>. Periksa baik-baik sebelum mengumpulkan, ya!";
+  var list = $("reviewList"); list.innerHTML = "";
+  QUESTIONS.forEach(function(item, i){
+    var row = document.createElement("div");
+    row.className = "rev-item";
+    var ansHtml = answers[i] === null
+      ? '<span class="pill none">BELUM DIJAWAB</span>'
+      : '<b>' + LETTERS[answers[i]] + '.</b> ' + escapeHtml(item.opts[answers[i]]);
+    var html = '<span class="rn">' + (i+1) + '</span><div><div>' + escapeHtml(item.q) + '</div>' +
+      '<div class="ra">Jawabanmu: ' + ansHtml +
+      (marked[i] ? ' &nbsp;<span class="pill mark">DITANDAI</span>' : '') + '</div></div>';
+    row.innerHTML = html;
+    var go = document.createElement("button");
+    go.type = "button"; go.className = "go"; go.textContent = "Ke Soal";
+    go.addEventListener("click", function(){
+      $("reviewArea").classList.add("hidden");
+      $("examArea").classList.remove("hidden");
+      current = i; renderQuestion(); resumeTimer();
+      $("questionCard").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    row.appendChild(go);
+    list.appendChild(row);
+  });
+  if(done < TOTAL){
+    showAlert($("reviewWarn"), "Masih ada " + (TOTAL-done) + " soal yang belum dijawab. Soal kosong dihitung salah. Kamu tetap boleh mengumpulkan sekarang, atau kembali melengkapi dulu.");
+  } else { hideAlert($("reviewWarn")); }
+  window.scrollTo({ top: 0, behavior:"smooth" });
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+/* Timer pause helpers for review screen */
+var timerWasRunning = false;
+function stopTimerResumeLater(){ timerWasRunning = !!timerId; stopTimer(); }
+function resumeTimer(){
+  if(!examRunning || submitted) return;
+  if(timerWasRunning && timeLeft > 0) startTimerKeep();
+}
+function startTimerKeep(){
+  stopTimer();
+  timerId = setInterval(function(){
+    timeLeft--;
+    if(timeLeft <= 0){ timeLeft = 0; $("timerText").textContent = fmt(0); stopTimer(); finishExam(true); return; }
+    $("timerText").textContent = fmt(timeLeft);
+    if(timeLeft <= 120) $("timerBox").classList.add("low");
+  }, 1000);
+}
+
+$("reviewBtn").addEventListener("click", openReview);
+$("backToExamBtn").addEventListener("click", function(){
+  $("reviewArea").classList.add("hidden");
+  $("examArea").classList.remove("hidden");
+  resumeTimer();
+  window.scrollTo({ top: 0, behavior:"smooth" });
+});
+$("submitBtn").addEventListener("click", function(){ finishExam(false); });
+
+/* ================= FINISH / RESULT ================= */
+function finishExam(timeUp){
+  if(submitted) return;
+  submitted = true; examRunning = false;
+  stopTimer();
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  var correct = 0;
+  QUESTIONS.forEach(function(item, i){ if(answers[i] === item.ans) correct++; });
+  var score = correct * POINTS;
+  var pass = score >= PASS;
+  var name = $("nameInput").value.trim();
+  $("examArea").classList.add("hidden");
+  $("reviewArea").classList.add("hidden");
+  $("resultArea").classList.remove("hidden");
+  $("resultName").textContent = name;
+  $("scoreBig").textContent = score;
+  $("scoreBig").style.color = pass ? "var(--green)" : "var(--red)";
+  $("verdictText").textContent = pass ? "LULUS! Kerja yang Hebat!" : "Belum Lulus \u2014 Wajib Ulangi";
+  $("verdictText").style.color = pass ? "var(--green)" : "var(--red)";
+  $("verdictSub").textContent = (timeUp ? "Waktu habis, jawabanmu dikumpulkan otomatis. " : "") +
+    (pass
+      ? "Nilaimu " + score + " mencapai batas lulus " + PASS + ". Pertahankan dan terus berlatih ya!"
+      : "Nilaimu " + score + " masih di bawah batas lulus " + PASS + ". Kamu butuh minimal 15 jawaban benar. Pelajari lagi rincian di bawah, lalu ulangi ujiannya.");
+  $("statCorrect").textContent = correct;
+  $("statWrong").textContent = TOTAL - correct;
+  $("statMode").textContent = faceMethod === "unggah" ? "Foto Cadangan" : "Kamera Live";
+  var note = $("resultCamNote");
+  if(faceMethod === "unggah"){
+    note.textContent = "Catatan tercatat: peserta ini mengonfirmasi wajah lewat jalur cadangan (unggah foto) karena kamera langsung tidak aktif selama ujian.";
+    note.classList.remove("hidden");
+  } else {
+    note.classList.add("hidden");
+  }
+  $("retakeBox").classList.toggle("hidden", pass);
+  var dl = $("detailList"); dl.innerHTML = "";
+  QUESTIONS.forEach(function(item, i){
+    var ok = answers[i] === item.ans;
+    var d = document.createElement("div");
+    d.className = "det-item";
+    var your = answers[i] === null ? "Tidak dijawab" : LETTERS[answers[i]] + ". " + item.opts[answers[i]];
+    d.innerHTML = '<div class="dq">' + (i+1) + ". " + escapeHtml(item.q) + '</div>' +
+      '<div class="da">Jawabanmu: <span class="' + (ok ? "ok-t" : "bad-t") + '">' + escapeHtml(your) + (ok ? " &#10003; Benar" : " &#10007; Salah") + '</span></div>' +
+      (ok ? "" : '<div class="da">Jawaban benar: <span class="ok-t">' + LETTERS[item.ans] + ". " + escapeHtml(item.opts[item.ans]) + "</span></div>");
+    dl.appendChild(d);
+  });
+  setStep(4);
+  window.scrollTo({ top: 0, behavior:"smooth" });
+}
+
+$("retakeBtn").addEventListener("click", function(){
+  var name = $("nameInput").value.trim();
+  startExam(name || "Peserta");
+});
+})();
+</script>
+</body>
+</html>
